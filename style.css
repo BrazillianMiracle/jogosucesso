@@ -1,0 +1,148 @@
+:root {
+    --color-primary: #007bff;
+    --color-secondary: #28a745;
+    --color-background: #f8f9fa;
+    --color-text: #343a40;
+    --board-size: 600px;
+    --token-size: 30px;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 20px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#player-status {
+    font-size: 1.2em;
+    margin-top: 10px;
+}
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    gap: 40px;
+    max-width: 1200px;
+}
+
+/* --- TABULEIRO --- */
+#board-container {
+    width: var(--board-size);
+    height: var(--board-size);
+    border: 10px solid var(--color-text);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    background-color: #1f4068; /* Fundo escuro */
+}
+
+#game-board {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    grid-template-rows: repeat(4, 1fr);
+    overflow: hidden;
+    position: relative;
+}
+
+/* TOKEN DO JOGADOR */
+#player-token {
+    width: var(--token-size);
+    height: var(--token-size);
+    background-color: gold;
+    border: 3px solid #ff0000;
+    border-radius: 50%;
+    position: absolute;
+    /* Posição Inicial (Canto inferior direito, ajustada pelo JS) */
+    top: calc(100% - var(--token-size)); 
+    left: calc(100% - var(--token-size));
+    transition: all 0.6s ease-in-out;
+    z-index: 10;
+}
+
+/* --- CONTROLES E LOG --- */
+#controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+}
+
+#roll-dice-btn {
+    padding: 15px 30px;
+    font-size: 1.5em;
+    background-color: var(--color-secondary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#roll-dice-btn:hover:not([disabled]) {
+    background-color: #1e7e34;
+}
+
+#roll-dice-btn:disabled {
+    background-color: #888;
+    cursor: not-allowed;
+}
+
+#dice-result {
+    font-size: 2em;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+#transaction-log-container {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#transaction-log {
+    list-style: none;
+    padding: 0;
+}
+
+#transaction-log li {
+    padding: 5px 0;
+    border-bottom: 1px dashed #ccc;
+    font-size: 0.9em;
+}
+
+.log-credit {
+    color: var(--color-secondary);
+    font-weight: bold;
+}
+
+.log-debit {
+    color: #dc3545; /* Vermelho para débito */
+    font-weight: bold;
+}

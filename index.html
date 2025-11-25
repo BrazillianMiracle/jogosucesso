@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Imobiliário - O Magnata Monolítico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🏦 Banco Imobiliário: O Magnata</h1>
+        <div id="player-status">
+            💰 $ <span id="player-money">1500</span> | Posição: <span id="player-position">0</span>
+        </div>
+    </header>
+
+    <main>
+        <div id="board-container">
+            <div id="game-board">
+                <div id="player-token" class="token"></div>
+                </div>
+        </div>
+
+        <div id="controls">
+            <button id="roll-dice-btn">🎲 Rolar Dados</button>
+            <div id="dice-result"></div>
+            <p id="game-message">Clique em "Rolar Dados" para começar sua fortuna!</p>
+        </div>
+        
+        <div id="transaction-log-container">
+            <h3>Registro de Transações</h3>
+            <ul id="transaction-log"></ul>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
